@@ -1,0 +1,12 @@
+class_index,class_name,iou
+0,background,0.466984
+1,water,0.195282
+2,building-no-damage,0.267671
+3,building-minor-damage,0.012588
+4,building-major-damage,0.000000
+5,building-total-destruction,0.000000
+6,vehicle,0.000000
+7,road-clear,0.079984
+8,road-blocked,0.000000
+9,tree,0.369861
+10,pool,0.000000
