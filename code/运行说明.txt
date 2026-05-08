@@ -1,0 +1,73 @@
+﻿AeroRescueAI / RescueNet 语义分割代码说明
+
+一、文件内容
+training/segmentation_common.py       公共数据读取、ColorMask 转类别、指标计算等函数
+training/models.py                    Lightweight U-Net / Attention U-Net 等模型结构
+training/train_segmentation.py        训练入口
+training/evaluate_segmentation.py     验证/测试评估入口
+training/predict_segmentation.py      预测可视化入口
+training/organize_rescuenet.py        数据整理辅助脚本
+training/prepare_rescuenet_100.py     100 张小样本测试数据整理脚本
+training/prepare_rescuenet_full.py    全量数据整理脚本
+requirements.txt                      Python 依赖
+README.md                             项目说明
+
+二、全量数据目录
+D:\RescueNetMini\data\segmentation_full
+
+目录结构：
+segmentation_full/
+  train/
+    images/
+    color_masks/
+  val/
+    images/
+    color_masks/
+  test/
+    images/
+    color_masks/
+
+三、训练命令
+python training/train_segmentation.py ^
+  --data-root D:\RescueNetMini\data\segmentation_full ^
+  --epochs 5 ^
+  --batch-size 1 ^
+  --input-size 384 ^
+  --output checkpoints\segmentation_model_full.pth
+
+四、验证集评估命令
+python training/evaluate_segmentation.py ^
+  --data-root D:\RescueNetMini\data\segmentation_full ^
+  --checkpoint checkpoints\segmentation_model_full.pth ^
+  --split val ^
+  --input-size 384 ^
+  --output outputs\metrics_full_val.csv
+
+五、测试集评估命令
+python training/evaluate_segmentation.py ^
+  --data-root D:\RescueNetMini\data\segmentation_full ^
+  --checkpoint checkpoints\segmentation_model_full.pth ^
+  --split test ^
+  --input-size 384 ^
+  --output outputs\metrics_full_test.csv
+
+六、预测图生成命令
+python training/predict_segmentation.py ^
+  --data-root D:\RescueNetMini\data\segmentation_full ^
+  --checkpoint checkpoints\segmentation_model_full.pth ^
+  --split val ^
+  --input-size 384 ^
+  --limit 5 ^
+  --output-dir outputs\predictions_full_val
+
+七、已跑出的主要结果
+Train: 3595 张
+Val: 449 张
+Test: 450 张
+Val pixel accuracy: 0.5436
+Val mIoU: 0.1264
+Test pixel accuracy: 0.5304
+Test mIoU: 0.1266
+
+说明：本代码包只包含代码和操作说明，不包含 RescueNet 原始数据，也不包含训练好的 .pth 模型文件。
+如果需要同时发送结果文件，请发送 C:\Users\19440\Downloads\AeroRescueAI_交付文件.zip。
